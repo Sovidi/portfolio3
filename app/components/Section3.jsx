@@ -70,7 +70,7 @@ function Section3() {
           {reversedWorks?.map((item, idx) => (
             <div
               ref={el => (boxsRef.current[idx] = el)}
-              className={`workbox !h-[350px] flex-shrink-0 max-brp:!h-[150px] max-brp:!w-[90%] ${item.id == filteredItem?.[0]?.id ? 'active' : ''}`}
+              className={`workbox !h-[350px] flex-shrink-0 gap-[10px] max-brp:!h-[150px] max-brp:!w-[90%] ${item.id == filteredItem?.[0]?.id ? 'active' : ''}`}
               onMouseOver={() => {
                 workMouseAdd(item.id);
                 scrolling(idx);
@@ -86,16 +86,23 @@ function Section3() {
                 <p className={`${item.expired ? 'line-through' : ''} mt-[8px]`}>{item.skills}</p>
               </div>
               <div className={`links flex-col ${brp ? `gap-[4px]` : `gap-[10px]`} `}>
-                {item?.githref && (
+                {item?.downloads &&
+                  item?.downloads?.map((downloadItem, idx) => (
+                    <a href={downloadItem} className={`mainlink ${brp ? `!aspect-[1] !w-[20px]` : ``}`} target='_blank'>
+                      <div className={`h-full w-full bg-[url('/assets/download_icon.svg')] bg-contain bg-center bg-no-repeat`}></div>
+                    </a>
+                  ))}
+                {item?.githref && item?.githref && (
                   <a href={item.githref} className={`gitlink ${brp ? `!aspect-[1] !w-[20px]` : ``}`} target='_blank'>
                     <div className='gitlogoicon'></div>
                   </a>
                 )}
-                {item?.href?.map((hrefItem, hrefKey) => (
-                  <a href={hrefItem} className={`mainlink ${brp ? `!aspect-[1] !w-[20px]` : ``}`} target='_blank'>
-                    <div className='mainlogoicon'></div>
-                  </a>
-                ))}
+                {item?.href &&
+                  item?.href?.map((hrefItem, hrefKey) => (
+                    <a href={hrefItem} className={`mainlink ${brp ? `!aspect-[1] !w-[20px]` : ``}`} target='_blank'>
+                      <div className='mainlogoicon'></div>
+                    </a>
+                  ))}
               </div>
             </div>
           ))}
