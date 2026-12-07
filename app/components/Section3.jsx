@@ -108,14 +108,13 @@ function Section3() {
           ))}
         </div>
       </div>
-      {/* 네비게이터 */}
-      {!brp && (
-        <div className={`absolute right-[5%] top-[0px] flex h-full w-[30px] flex-col items-center justify-center gap-[10px]`}>
-          {workbox?.map((item, idx) => {
-            return <div className={`${workMouseOn === item?.id ? `h-[10px] w-[10px]` : `h-[4px] w-[4px]`} bg-[white] transition-all duration-[0.3s]`}></div>;
-          })}
-        </div>
-      )}
+      {/* 네비게이터 */}(
+      <div className={`${!brp ? `` : `hidden`} absolute right-[5%] top-[0px] flex h-full w-[30px] flex-col items-center justify-center gap-[10px]`}>
+        {workbox?.map((item, idx) => {
+          return <div className={`${workMouseOn === item?.id ? `h-[10px] w-[10px]` : `h-[4px] w-[4px]`} bg-[white] transition-all duration-[0.3s]`}></div>;
+        })}
+      </div>
+      )
     </section>
   );
 }
